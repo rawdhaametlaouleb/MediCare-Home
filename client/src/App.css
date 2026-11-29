@@ -1,0 +1,886 @@
+
+/* =====================================
+   MEDICARE HOME - MODERN MEDICAL DESIGN
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #243447;
+  background: #f3f7fb;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3f7fb;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* =====================================
+   LAYOUT
+===================================== */
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f3f7fb;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #102b46;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 27px 17px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+  box-shadow: 5px 0 20px rgba(16, 43, 70, 0.08);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 35px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: #16b8a6;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(22, 184, 166, 0.25);
+}
+
+.sidebar-brand h2 {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-brand span {
+  display: block;
+  color: #a9c0d4;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.sidebar-label {
+  color: #7795ad;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 13px;
+  margin-bottom: 13px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: #c1d1df;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.nav-item:hover {
+  background: #1c405e;
+  color: white;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background: #16a99c;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(22, 169, 156, 0.2);
+}
+
+.nav-icon {
+  font-size: 19px;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding: 20px 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-footer > span {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: #1b405e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #42d4c1;
+  font-size: 20px;
+}
+
+.sidebar-footer strong {
+  display: block;
+  font-size: 12px;
+}
+
+.sidebar-footer small {
+  display: block;
+  color: #91aabd;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* =====================================
+   MAIN AREA AND HEADER
+===================================== */
+
+.main-layout {
+  flex: 1;
+  min-width: 0;
+  margin-left: 260px;
+}
+
+.header {
+  min-height: 94px;
+  background: white;
+  border-bottom: 1px solid #e8eef4;
+  padding: 20px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  color: #173752;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: #8a9baa;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 13px;
+  border: 1px solid #e8eef4;
+  border-radius: 12px;
+  background: #fbfdff;
+}
+
+.header-icon {
+  width: 39px;
+  height: 39px;
+  background: #e0f7f4;
+  color: #079c8e;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.header-user strong {
+  display: block;
+  font-size: 12px;
+  color: #23425c;
+}
+
+.header-user small {
+  display: block;
+  font-size: 10px;
+  color: #91a1ae;
+  margin-top: 4px;
+}
+
+/* =====================================
+   PAGE CONTAINER
+===================================== */
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 32px 38px 50px;
+}
+
+.welcome {
+  padding: 29px 32px;
+  margin-bottom: 25px;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #123a59, #176b82);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(20, 75, 105, 0.12);
+}
+
+.welcome::after {
+  content: "+";
+  position: absolute;
+  right: 45px;
+  top: -35px;
+  font-size: 170px;
+  font-weight: 200;
+  color: rgba(255,255,255,0.07);
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #d5e9f2;
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  border: 1px solid #e8eef4;
+  box-shadow: 0 3px 14px rgba(31, 65, 91, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 23px rgba(31, 65, 91, 0.08);
+}
+
+.stat-card span {
+  color: #8293a2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  color: #176b87;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.stat-card .system-status {
+  color: #13a58f;
+  font-size: 23px;
+}
+
+/* =====================================
+   SECTIONS
+===================================== */
+
+.patients-section,
+.statistics-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  border: 1px solid #e8eef4;
+  box-shadow: 0 3px 14px rgba(31, 65, 91, 0.035);
+  min-width: 0;
+}
+
+.patients-section h2,
+.statistics-heading h2 {
+  color: #193b56;
+  font-size: 18px;
+  font-weight: 750;
+  margin-bottom: 18px;
+}
+
+.patients-section > p {
+  color: #7c8d9c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.section-top h2 {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   QUICK ACCESS
+===================================== */
+
+.quick-access {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  background: #f8fbfd;
+  border: 1px solid #e7eff5;
+  border-radius: 13px;
+  text-align: left;
+  color: #25465e;
+}
+
+.quick-card:hover {
+  background: #effaf8;
+  border-color: #9ce1d7;
+  transform: translateY(-3px);
+}
+
+.quick-card > span {
+  font-size: 25px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e2f6f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-card strong {
+  font-size: 14px;
+}
+
+.quick-card small {
+  color: #159d91;
+  font-size: 11px;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+.patient-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-items: center;
+}
+
+.patient-form input,
+.patient-form select,
+.section-top input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dce6ee;
+  border-radius: 9px;
+  outline: none;
+  color: #29465c;
+  background: #fbfdff;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.patient-form input:focus,
+.patient-form select:focus,
+.section-top input:focus {
+  border-color: #16a99c;
+  box-shadow: 0 0 0 3px rgba(22, 169, 156, 0.1);
+  background: white;
+}
+
+.patient-form label {
+  color: #64798b;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: -10px;
+}
+
+.patient-form button,
+.table-container button,
+.pagination button {
+  border: 0;
+  border-radius: 8px;
+  background: #119f94;
+  color: white;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.patient-form button:hover,
+.table-container button:hover,
+.pagination button:hover:not(:disabled) {
+  background: #087f78;
+  transform: translateY(-1px);
+}
+
+.patient-form button[type="button"] {
+  background: #e9eef3;
+  color: #526b7e;
+}
+
+.patient-form button[type="button"]:hover {
+  background: #dce5ed;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8eef4;
+  border-radius: 11px;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  background: white;
+}
+
+.table-container th {
+  background: #f2f7fa;
+  color: #637b8e;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: left;
+  padding: 15px 14px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.table-container td {
+  padding: 14px;
+  color: #425b6f;
+  font-size: 12px;
+  border-top: 1px solid #edf1f5;
+  vertical-align: middle;
+}
+
+.table-container tbody tr:hover {
+  background: #f8fcfd;
+}
+
+.email-cell {
+  overflow-wrap: anywhere;
+}
+
+.table-container td button {
+  margin: 3px;
+  padding: 8px 11px;
+  font-size: 11px;
+}
+
+.table-container td button:last-child {
+  background: #fff0ef;
+  color: #d45d59;
+}
+
+.table-container td button:last-child:hover {
+  background: #ffe0dd;
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.suivi {
+  color: #078c78;
+  background: #e0f7f0;
+}
+
+.status.termine {
+  color: #64748b;
+  background: #edf1f5;
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 22px 0 10px;
+}
+
+.pagination span {
+  color: #647b8e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pagination button:disabled {
+  background: #dce5eb;
+  color: #91a0aa;
+  cursor: not-allowed;
+}
+
+.page-info {
+  text-align: right;
+  color: #8b9aa7;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+.success {
+  background: #e4f8ef;
+  color: #16865d;
+  border: 1px solid #c5eedb;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.error {
+  background: #fff0ef;
+  color: #c94e4e;
+  border: 1px solid #f6d1cf;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.message {
+  color: #8293a2;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+/* =====================================
+   STATISTICS / CHARTS
+===================================== */
+
+.statistics-section {
+  margin-top: 0;
+}
+
+.statistics-heading {
+  margin-bottom: 22px;
+}
+
+.statistics-heading h2 {
+  margin-bottom: 8px;
+}
+
+.statistics-heading p {
+  color: #8293a2;
+  font-size: 12px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chart-card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #e8eef4;
+  box-shadow: 0 3px 14px rgba(31, 65, 91, 0.035);
+  min-width: 0;
+}
+
+.chart-card h3 {
+  color: #25465e;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 225px;
+    min-width: 225px;
+  }
+
+  .main-layout {
+    margin-left: 225px;
+  }
+
+  .container {
+    padding: 25px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 20px 10px;
+  }
+
+  .main-layout {
+    margin-left: 190px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 15px;
+  }
+
+  .sidebar-brand span {
+    font-size: 9px;
+  }
+
+  .nav-item {
+    font-size: 11px;
+    padding: 12px 9px;
+  }
+
+  .header {
+    padding: 18px 20px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+
+  .quick-access {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .sidebar-brand {
+    padding-bottom: 15px;
+  }
+
+  .sidebar-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .nav-item {
+    width: auto;
+    min-width: max-content;
+    padding: 10px 12px;
+  }
+
+  .main-layout {
+    margin-left: 0;
+  }
+
+  .header {
+    position: relative;
+    padding: 16px;
+    min-height: 75px;
+  }
+
+  .header-user {
+    display: none;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .container {
+    padding: 15px 12px;
+  }
+
+  .welcome {
+    padding: 22px;
+  }
+
+  .welcome h2 {
+    font-size: 19px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card strong {
+    font-size: 24px;
+  }
+
+  .patients-section {
+    padding: 17px;
+  }
+
+  .patient-form {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-access {
+    grid-template-columns: 1fr;
+  }
+
+  .section-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .section-top input {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+}
+/* Bouton retour Dashboard */
+
+.dashboard-back {
+  margin-bottom: 15px;
+  background: rgba(22, 184, 166, 0.10);
+  border: 1px solid rgba(22, 184, 166, 0.25);
+  color: #65d8ca;
+}
+
+.dashboard-back:hover {
+  background: #16a99c;
+  color: white;
+  transform: translateX(3px);
+}
+
+.dashboard-back.active {
+  background: #16a99c;
+  color: white;
+}
